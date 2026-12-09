@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the list [1] and its orbit [1] pass both tests. The target quantifier starts at n = 1.",
+      "clause": "single-cycle-domain",
+      "conclusion": "Every member defines one eligible bijection and every eligible bijection satisfying the avoidance conditions yields its unique image list.",
+      "definitions": "A list rearranging [1,…,n] is the image list of exactly one bijection on that set. Its first n iterates from 1 visit every element exactly when the bijection is a single n-cycle.",
+      "dependencies": "Mathlib list permutation and range encode membership and uniqueness of the image entries. Set.ncard counts a finite subset of their finite permutation class.",
+      "hypotheses": "Section 1 defines a cyclic permutation as a single n-cycle. Both list permutation conditions are conjuncts of membership and enforce the stated domain.",
+      "nonvacuity": "There are finitely many such lists since each is a rearrangement of a fixed finite list. The forward cycle 1,2,…,n supplies a candidate at every positive n.",
+      "quantifiers": "The set ranges over lists of natural numbers for each positive size n, with list length forced to n by the first permutation test.",
+      "scope_and_credit": "The domain comes from §1, printed p. 1, of the fixed 2024 preprint by Archer, Borsh, Bridges, Graves and Jeske.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 only exponent zero is evaluated. At any positive n the return to 1 occurs after the n entries of the written cycle.",
+      "clause": "rooted-cycle-word",
+      "conclusion": "The returned list is the exact standard cycle form rooted at 1, with the same successor orientation as the one-line permutation.",
+      "definitions": "Exponent zero contributes 1 and each next iterate reads the image at index x−1 of the one-line list, matching the recurrence cᵢ₊₁ = π(cᵢ) in §1.",
+      "dependencies": "Function iteration supplies the orbit and Mathlib list indexing reads the one-line image at the corresponding zero-based index.",
+      "hypotheses": "The permutation condition keeps all iterates in [1,…,n], so each image is in bounds and the getD default is unreachable along this orbit.",
+      "nonvacuity": "Every n-cycle contains 1 and has a unique representative with first entry 1. Reading successors modulo its length recovers the image list.",
+      "quantifiers": "List.range supplies exactly the iterate exponents 0 through n−1 for an admissible length-n image list.",
+      "scope_and_credit": "Section 1, printed p. 1, explicitly specifies the root and successor convention and illustrates it with the cycle word of 41532.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any word of length at most three has no length-four sublist. At length four the only possible occurrence uses the whole word.",
+      "clause": "relative-order-subsequence",
+      "conclusion": "Negating existence of a witness is equivalent to classical pattern avoidance in §1 because the sublist represents the chosen ordered entries.",
+      "definitions": "The adjacent inequalities force all four rank values to be in increasing order. A matching subsequence conversely determines them by sorting its four values.",
+      "dependencies": "The target uses Mathlib list sublists and the natural strict order. Membership conditions bound each witness value to entries of the input word.",
+      "hypotheses": "Both fixed patterns are permutations of [1,2,3,4]. Each rank occurs once and therefore its membership in the word follows from the mapped sublist.",
+      "nonvacuity": "The condition is a genuine restriction at length four. The word [4,1,2,3] contains the first pattern by the identity rank assignment.",
+      "quantifiers": "Each witness assigns natural values to the pattern ranks 1 through 4, and Sublist selects positions in strictly increasing order.",
+      "scope_and_credit": "Section 1, printed p. 1, defines avoidance by relative order of a subsequence and gives the noncontiguous example 257.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test holds automatically at sizes 1 through 3, and at size 4 it rules out p = [4,1,2,3].",
+      "clause": "4123-one-line",
+      "conclusion": "The first pattern in the ordered pair from §4 is forbidden in the one-line notation, as prescribed by the definition of A° in §3.",
+      "definitions": "The rank list [4,1,2,3] describes four entries with the largest first and the other three increasing in their order of appearance.",
+      "dependencies": "This is the relative-order and sublist predicate above evaluated at the exact fixed first pattern and applied to a one-line list.",
+      "hypotheses": "The argument p is the length-n image list in position order. This condition joins the single-cycle and rotation conditions in the same set.",
+      "nonvacuity": "At n = 4, the one-line list [4,1,2,3] represents a 4-cycle and has circular 1324-avoiding word [1,4,3,2], so the one-line rule removes an otherwise eligible cycle.",
+      "quantifiers": "For each counted list p, the existential containment test ranges over all possible increasing position quadruples in p.",
+      "scope_and_credit": "The first sequence conjecture in §4, printed p. 15, uses 4123. The sibling Pell and Padovan conjectures use 2431 and 4132 respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 shift zero is included. At n ≤ 3 the absence of four positions makes the avoidance test true for all shifts.",
+      "clause": "1324-all-rotations",
+      "conclusion": "The universal rotation predicate is exactly the second condition in the definition of A° from §3, applied to 1324 as in §4.",
+      "definitions": "List.rotate moves the first r entries behind the suffix. Since the cycle word has length n, these are precisely the words obtained by rooting the same cycle at each of its elements.",
+      "dependencies": "The orbit implementation and Mathlib list rotation preserve order in each cyclic reading. The containment predicate uses classical subsequences in each resulting list.",
+      "hypotheses": "The fixed pattern [1,3,2,4] is tested on each rotated orbit word. The first permutation condition ensures that the shift bound n equals the orbit length.",
+      "nonvacuity": "At n = 5 the rooted word [1,5,2,4,3] and the one-line list [5,4,1,3,2] pass their respective fixed-root 1324 and one-line 4123 tests. The shift by two gives [2,4,3,1,5], whose subsequence [2,4,3,5] has pattern 1324.",
+      "quantifiers": "For each eligible p, the natural shift r ranges from 0 through n−1, and each shift must pass its own avoidance test.",
+      "scope_and_credit": "Section 3, printed p. 13, defines A° through all rotations of C(π). The same condition occurs in the first conjecture of §4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In particular T₃,T₄,T₅,T₆ are 1,1,2,4. They agree with the direct avoidance counts at sizes 1 through 4.",
+      "clause": "tetranacci-recurrence",
+      "conclusion": "The recurrence and the four specified initial values uniquely determine the sequence by induction.",
+      "definitions": "The four base clauses are 0,0,0,1. The recursive clause sums the four preceding entries, each at a strictly smaller index.",
+      "dependencies": "Only natural-number recursion and addition define the sequence, and each queried index under the target quantifier is at least 3.",
+      "hypotheses": "Section 4 names the sequence and its n−2 offset without printing initial values. The frozen reading specifies the zero-indexed A000078 normalization and its integer relabeling.",
+      "nonvacuity": "The sequence is defined in advance by its four-term recurrence and fixed constant seeds. Its definition contains no reference to permutation counts.",
+      "quantifiers": "The function covers every natural index Tⱼ. The recursive clause applies for each natural k at index k+4.",
+      "scope_and_credit": "Section 4 supplies the Tetranacci name and the n−2 index. The zero-based seeds are the separately cited A000078 convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size-one case uses U₋₁ = T₃ = 1. Size two uses U₀ = T₄ = 1. The zero size lies outside the stated domain.",
+      "clause": "all-positive-sizes-and-index",
+      "conclusion": "The target states the exact cardinality equality for this pair, with U at the paper index n−2 and T at the equivalent A000078 index n+2.",
+      "definitions": "Set.ncard measures the finite avoider set. For k ≥ −1, indexing Uₖ by T at k+4 uses a nonnegative integer argument of at least 3.",
+      "dependencies": "Mathlib provides the finite-set natural cardinality and the arithmetic cast. TrureTuring result proves the same unrestricted equality at index n+2 and is cited separately.",
+      "hypotheses": "At positive n the cast to ℤ is made before subtracting 2. Then (n−2)+4 equals n+2, so toNat preserves the index and performs no truncation.",
+      "nonvacuity": "The count is a finite natural count and holds for the exact domain, with sizes 1 through 8 independently enumerated as 1,1,2,4,8,15,29,56.",
+      "quantifiers": "The outer quantifier ranges over every size n ≥ 1, with no upper bound and no extra assumption on the size or counts.",
+      "scope_and_credit": "All five authors pose the Tetranacci formula in §4, p. 15, of arXiv:2408.15000v1. The fixed TrureTuring theorem supplies the later full formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "087e6aa8032855fe0ce178d4404c2f520a17ff9193e9bff80bb4332e25e9a72f",
+  "repository": "lean4human/L4H-20261209-053513-3B38-ArcherCyclic41231324Tetranacci",
+  "reviewer_operation": "site-review-JEtnkXUWFVxSKNQsxjfB5FJ1NnsKOEyYLyjDLg0Ldcg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full Tetranacci sentence in §4, printed p. 15 of arXiv:2408.15000v1, names the ordered pair and the index n−2. Section 1, pp. 1–2, fixes the single-cycle domain, standard root and classical subsequences. Section 3, p. 13, requires every rotation. The image list and its length-n orbit encode the domain in both directions, and the two pattern tests reproduce the first and second avoidance conditions. The paper supplies the sequence name and shift without seed values. The direct counts for n = 1,2,3,4 give 1,1,2,4, which are four consecutive A000078 terms at indices 3,4,5,6. This fixes the displayed paper relabeling, and the Lean integer cast preserves its first index −1. The target then gives the full unbounded positive-size equality. The other named §4 items concern separate enumeration questions. The source names all five authors, and its publication metadata gives separate credit to the fixed TrureTuring proof.",
+  "source_digest": "7b6f2aaed7305e8874cfd9b0dc5a875b0d70a64c25672a567f78336ecb3f4485",
+  "target_id": "proposition"
+}

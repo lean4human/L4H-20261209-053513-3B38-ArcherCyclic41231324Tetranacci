@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a single-cycle permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$",
+      "id": "single-cycle-domain",
+      "lean_fragment": "p.Perm (List.range' 1 n) ∧\n    (archerCycleWord p).Perm (List.range' 1 p.length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write its one-line form as $\\pi(1)\\cdots\\pi(n)$ and its standard cycle form as $C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$",
+      "id": "rooted-cycle-word",
+      "lean_fragment": "(List.range p.length).map fun i => (fun x : ℕ => p.getD (x - 1) 0)^[i] 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word avoids a pattern if it has no subsequence in the same relative order as that pattern.",
+      "id": "relative-order-subsequence",
+      "lean_fragment": "∃ value : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < pattern.length → value i < value (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ pattern.length → value i ∈ word) ∧\n    (pattern.map value).Sublist word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose one-line form avoids $4123$",
+      "id": "4123-one-line",
+      "lean_fragment": "¬ archerContainsPattern [4, 1, 2, 3] p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which every cyclic rotation of $C(\\pi)$ avoids $1324$",
+      "id": "1324-all-rotations",
+      "lean_fragment": "∀ r < n, ¬ archerContainsPattern [1, 3, 2, 4] ((archerCycleWord p).rotate r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Tetranacci numbers $T_j$ in the OEIS A000078 convention have $T_0=T_1=T_2=0$, $T_3=1$, and $T_{j+4}=T_{j+3}+T_{j+2}+T_{j+1}+T_j$ for $j\\ge 0$.",
+      "id": "tetranacci-recurrence",
+      "lean_fragment": "def archerTetranacci : ℕ → ℕ\n  | 0 => 0\n  | 1 => 0\n  | 2 => 0\n  | 3 => 1\n  | k + 4 =>\n    archerTetranacci (k + 3) + archerTetranacci (k + 2) +\n      archerTetranacci (k + 1) + archerTetranacci k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the following formula holds for every $n\\ge 1$.\n$$\\bigl|A_n^\\circ(4123;1324)\\bigr| = U_{n-2} = T_{n+2}.$$",
+      "id": "all-positive-sizes-and-index",
+      "lean_fragment": "def archerTetranacciAtPaperIndex (k : ℤ) : ℕ :=\n  archerTetranacci (k + 4).toNat\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (archerCyclicAvoiders n).ncard = archerTetranacciAtPaperIndex ((n : ℤ) - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01481ad85fe2502b7ae652c5d211279db9bb333f",
+  "reading": {
+    "en": {
+      "contribution": "The proposition counts all single cycles of every positive size with 4123 avoided on the line and 1324 avoided in every cycle rotation. It implements the paper index n−2 as the A000078 index n+2.",
+      "credit": "Kassie Archer, Ethan Borsh, Jensen Bridges, Christina Graves and Millie Jeske posed this conjecture in §4 of arXiv:2408.15000v1 on 27 August 2024. TrureTuring supplied the complete formal enumeration in ArcherCyclicTetranacci.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Section 4 asks for a specific recurrence sequence among the cyclic permutations that satisfy two classical avoidance rules in different representations.",
+      "statement": "For a single-cycle permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$, write its one-line form as $\\pi(1)\\cdots\\pi(n)$ and its standard cycle form as $C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$. Let $A_n^\\circ(4123;1324)$ be the set of such permutations whose one-line form avoids $4123$ and for which every cyclic rotation of $C(\\pi)$ avoids $1324$. Prove that the following formula holds for every $n\\ge 1$.\n$$\\bigl|A_n^\\circ(4123;1324)\\bigr| = U_{n-2} = T_{n+2}.$$",
+      "title": "The Tetranacci conjecture for 4123-avoiding cyclic permutations with 1324-avoiding cycle rotations"
+    },
+    "zh": {
+      "contribution": "此命题对每个正整数 n 给出准确计数，要求单行写法回避 4123 且循环写法的每个旋转都回避 1324。原文下标 n−2 对应 A000078 的下标 n+2。",
+      "credit": "Kassie Archer、Ethan Borsh、Jensen Bridges、Christina Graves 与 Millie Jeske 在 2024 年 8 月 27 日的 arXiv:2408.15000v1 第 4 节提出该猜想。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 ArcherCyclicTetranacci.result 给出完整形式化证明。",
+      "motivation": "原论文第 4 节提出精确计数猜想，所计的是在单行写法和循环写法中分别满足指定模式回避条件的单循环排列。",
+      "statement": "设 $\\pi$ 是 $[n]=\\{1,\\ldots,n\\}$ 上的单循环排列。它的单行写法为 $\\pi(1)\\cdots\\pi(n)$，标准循环写法为 $C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$。记 $A_n^\\circ(4123;1324)$ 为单行写法回避 $4123$ 且 $C(\\pi)$ 的每个循环旋转都回避 $1324$ 的此类排列的集合。证明猜想中的计数公式对每个 $n\\ge 1$ 成立。\n$$\\bigl|A_n^\\circ(4123;1324)\\bigr| = U_{n-2} = T_{n+2}.$$",
+      "title": "单行写法回避 4123 且每个循环旋转回避 1324 的四阶斐波那契数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-053513-3B38-ArcherCyclic41231324Tetranacci",
+  "review_scope": {
+    "boundary_cases": "The unique 1-cycle has no length-four pattern. Its count is T₃ = 1. The counts at n = 2, 3, 4 are 1, 2, 4 and fix the corresponding four consecutive terms of U.",
+    "correspondence": {
+      "conclusion": "For each such size the count equals Uₙ₋₂, or Tₙ₊₂ in A000078 indexing. The cardinality is exact and the size range is unbounded.",
+      "correspondence": "List.Perm gives the two bijective enumerations of labels. Iteration supplies the standard cycle word and shifts below its length run through all rotations. Strict rank witnesses and Sublist give classical pattern containment.",
+      "definitions": "A length-n image list determines a bijection of [1,…,n]. The first n iterates of 1 must list every label, and classical rank patterns are tested by subsequences.",
+      "hypotheses": "The counted lists represent single cycles. Their one-line form avoids 4123 and every rotation of the standard cycle form avoids 1324. The size ranges over positive integers.",
+      "reviewer": "site-review-JEtnkXUWFVxSKNQsxjfB5FJ1NnsKOEyYLyjDLg0Ldcg",
+      "scope": "This is the first sequence conjecture in the second paragraph of §4. The Pell and Padovan conjectures and the two decreasing-pattern enumeration questions concern distinct avoidance classes. Kassie Archer, Ethan Borsh, Jensen Bridges, Christina Graves and Millie Jeske posed this conjecture in §4 of arXiv:2408.15000v1 on 27 August 2024. TrureTuring supplied the complete formal enumeration in ArcherCyclicTetranacci.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "source_statement": "In §4, p. 15, the authors conjecture that the cardinality of A°(4123,1324) is the (n−2)nd Tetranacci number. Sections 1 and 3 specify the single cycle and every-rotation meaning."
+    },
+    "dependencies": "The frozen Lean uses Mathlib list permutations, sublists, rotations, function iteration and Set.ncard. The independent proof uses Lean 4.35.0 and the fixed TrureTuring declaration.",
+    "domains": "The size and image labels are natural numbers, with labels running from one to n. The index of U is an integer so that n = 1 gives index −1.",
+    "nonvacuity": "The sizes begin at one. The natural count is finite since all image lists lie among the rearrangements of [1,…,n]. The independently defined recurrence has four fixed initial terms.",
+    "preparer": "site-publication-01481ad85fe2502b7ae652c5d211279db9bb333f",
+    "reviewer": "site-review-JEtnkXUWFVxSKNQsxjfB5FJ1NnsKOEyYLyjDLg0Ldcg",
+    "source_sha256": "7b6f2aaed7305e8874cfd9b0dc5a875b0d70a64c25672a567f78336ecb3f4485",
+    "target_digest": "6d7a797e6dbe352089568b3b19521c37133c4414b6cc1cda12393379b5f4eb64"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Ethan Borsh",
+      "Jensen Bridges",
+      "Christina Graves",
+      "Millie Jeske"
+    ],
+    "locator": "Section 4 “Open Questions”, p. 15, the first sequence conjecture in the second paragraph (the “(n − 2)nd Tetranacci number”). Sections 1 and 3 define the standard cycle form and the all-rotations avoidance condition.",
+    "path": "README.md",
+    "prior_credit": "Archer, Borsh, Bridges, Graves, and Jeske posed the conjecture in 2024. The TrureTuring project proved the full enumeration in D5.S3.Combinatorics.ArcherCyclicTetranacci.result at commit 837f9c718ae0607cf45876459311ba4677717d22, with the Tetranacci sequence indexed as in OEIS A000078.",
+    "revision": "01481ad85fe2502b7ae652c5d211279db9bb333f",
+    "sha256": "7b6f2aaed7305e8874cfd9b0dc5a875b0d70a64c25672a567f78336ecb3f4485"
+  },
+  "source_digest": "7b6f2aaed7305e8874cfd9b0dc5a875b0d70a64c25672a567f78336ecb3f4485",
+  "sources": {
+    "README.md": {
+      "sha256": "7b6f2aaed7305e8874cfd9b0dc5a875b0d70a64c25672a567f78336ecb3f4485"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.GetD\nimport Mathlib.Data.List.Rotate\nimport Mathlib.Data.Set.Card\nimport Mathlib.Logic.Function.Iterate\n\n/-- A subsequence of `word` has the relative order specified by `pattern`. -/\ndef archerContainsPattern (pattern word : List ℕ) : Prop :=\n  ∃ value : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < pattern.length → value i < value (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ pattern.length → value i ∈ word) ∧\n    (pattern.map value).Sublist word\n\n/-- The orbit of 1, written from its starting point, from the one-line list of images. -/\ndef archerCycleWord (p : List ℕ) : List ℕ :=\n  (List.range p.length).map fun i => (fun x : ℕ => p.getD (x - 1) 0)^[i] 1\n\n/-- Single cycles on `[1,n]` avoiding 4123 on the line and 1324 in every cycle rotation. -/\ndef archerCyclicAvoiders (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧\n    (archerCycleWord p).Perm (List.range' 1 p.length) ∧\n    ¬ archerContainsPattern [4, 1, 2, 3] p ∧\n    ∀ r < n, ¬ archerContainsPattern [1, 3, 2, 4] ((archerCycleWord p).rotate r)}\n\n/-- Tetranacci numbers at the OEIS A000078 indices. -/\ndef archerTetranacci : ℕ → ℕ\n  | 0 => 0\n  | 1 => 0\n  | 2 => 0\n  | 3 => 1\n  | k + 4 =>\n    archerTetranacci (k + 3) + archerTetranacci (k + 2) +\n      archerTetranacci (k + 1) + archerTetranacci k\n\n/-- The index used in the conjecture, shifted by four from A000078 on the range `k ≥ -1`. -/\ndef archerTetranacciAtPaperIndex (k : ℤ) : ℕ :=\n  archerTetranacci (k + 4).toNat\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (archerCyclicAvoiders n).ncard = archerTetranacciAtPaperIndex ((n : ℤ) - 2)\n",
+    "state": "preparing",
+    "target_digest": "6d7a797e6dbe352089568b3b19521c37133c4414b6cc1cda12393379b5f4eb64"
+  },
+  "target_id": "proposition"
+}

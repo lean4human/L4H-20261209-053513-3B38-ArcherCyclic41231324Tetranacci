@@ -24,6 +24,30 @@
           "value": "该公式给出同时满足这两个模式回避条件的单循环排列在每个正长度下的精确计数，并确定其四项递推关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique 1-cycle has no length-four pattern. Its count is T₃ = 1. The counts at n = 2, 3, 4 are 1, 2, 4 and fix the corresponding four consecutive terms of U.",
+        "correspondence": {
+          "conclusion": "For each such size the count equals Uₙ₋₂, or Tₙ₊₂ in A000078 indexing. The cardinality is exact and the size range is unbounded.",
+          "correspondence": "List.Perm gives the two bijective enumerations of labels. Iteration supplies the standard cycle word and shifts below its length run through all rotations. Strict rank witnesses and Sublist give classical pattern containment.",
+          "definitions": "A length-n image list determines a bijection of [1,…,n]. The first n iterates of 1 must list every label, and classical rank patterns are tested by subsequences.",
+          "hypotheses": "The counted lists represent single cycles. Their one-line form avoids 4123 and every rotation of the standard cycle form avoids 1324. The size ranges over positive integers.",
+          "reviewer": "site-review-JEtnkXUWFVxSKNQsxjfB5FJ1NnsKOEyYLyjDLg0Ldcg",
+          "scope": "This is the first sequence conjecture in the second paragraph of §4. The Pell and Padovan conjectures and the two decreasing-pattern enumeration questions concern distinct avoidance classes. Kassie Archer, Ethan Borsh, Jensen Bridges, Christina Graves and Millie Jeske posed this conjecture in §4 of arXiv:2408.15000v1 on 27 August 2024. TrureTuring supplied the complete formal enumeration in ArcherCyclicTetranacci.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+          "source_statement": "In §4, p. 15, the authors conjecture that the cardinality of A°(4123,1324) is the (n−2)nd Tetranacci number. Sections 1 and 3 specify the single cycle and every-rotation meaning."
+        },
+        "dependencies": "The frozen Lean uses Mathlib list permutations, sublists, rotations, function iteration and Set.ncard. The independent proof uses Lean 4.35.0 and the fixed TrureTuring declaration.",
+        "domains": "The size and image labels are natural numbers, with labels running from one to n. The index of U is an integer so that n = 1 gives index −1.",
+        "evidence": {
+          "audit_sha256": "46a0b5fbfdbab11ec8ffda0b475b17c682adf671b133bf603164e33aa9e42b12",
+          "owner_pull_request": 1,
+          "proposal_sha256": "087e6aa8032855fe0ce178d4404c2f520a17ff9193e9bff80bb4332e25e9a72f"
+        },
+        "nonvacuity": "The sizes begin at one. The natural count is finite since all image lists lie among the rearrangements of [1,…,n]. The independently defined recurrence has four fixed initial terms.",
+        "preparer": "site-publication-01481ad85fe2502b7ae652c5d211279db9bb333f",
+        "reviewer": "site-review-JEtnkXUWFVxSKNQsxjfB5FJ1NnsKOEyYLyjDLg0Ldcg",
+        "source_sha256": "7b6f2aaed7305e8874cfd9b0dc5a875b0d70a64c25672a567f78336ecb3f4485",
+        "target_digest": "6d7a797e6dbe352089568b3b19521c37133c4414b6cc1cda12393379b5f4eb64"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -38,7 +62,7 @@
         "revision": "01481ad85fe2502b7ae652c5d211279db9bb333f",
         "sha256": "7b6f2aaed7305e8874cfd9b0dc5a875b0d70a64c25672a567f78336ecb3f4485"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6d7a797e6dbe352089568b3b19521c37133c4414b6cc1cda12393379b5f4eb64"
     }
   }
