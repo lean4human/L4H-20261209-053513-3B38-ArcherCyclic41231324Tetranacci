@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-053513-3B38-ArcherCyclic41231324Tetranacci",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a single-cycle permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$, write its one-line form as $\\pi(1)\\cdots\\pi(n)$ and its standard cycle form as $C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$. Let $A_n^\\circ(4123;1324)$ be the set of such permutations whose one-line form avoids $4123$ and for which every cyclic rotation of $C(\\pi)$ avoids $1324$. Prove that the following formula holds for every $n\\ge 1$.\n$$\\bigl|A_n^\\circ(4123;1324)\\bigr| = U_{n-2} = T_{n+2}.$$",
+          "title": "The Tetranacci conjecture for 4123-avoiding cyclic permutations with 1324-avoiding cycle rotations",
+          "value": "The formula counts these simultaneous pattern avoiders for every positive size and gives their exact four-term recurrence."
+        },
+        "zh": {
+          "statement": "设 $\\pi$ 是 $[n]=\\{1,\\ldots,n\\}$ 上的单循环排列。它的单行写法为 $\\pi(1)\\cdots\\pi(n)$，标准循环写法为 $C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$。记 $A_n^\\circ(4123;1324)$ 为单行写法回避 $4123$ 且 $C(\\pi)$ 的每个循环旋转都回避 $1324$ 的此类排列的集合。证明猜想中的计数公式对每个 $n\\ge 1$ 成立。\n$$\\bigl|A_n^\\circ(4123;1324)\\bigr| = U_{n-2} = T_{n+2}.$$",
+          "title": "单行写法回避 4123 且每个循环旋转回避 1324 的四阶斐波那契数猜想",
+          "value": "该公式给出同时满足这两个模式回避条件的单循环排列在每个正长度下的精确计数，并确定其四项递推关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Ethan Borsh",
+          "Jensen Bridges",
+          "Christina Graves",
+          "Millie Jeske"
+        ],
+        "locator": "Section 4 “Open Questions”, p. 15, the first sequence conjecture in the second paragraph (the “(n − 2)nd Tetranacci number”). Sections 1 and 3 define the standard cycle form and the all-rotations avoidance condition.",
+        "path": "README.md",
+        "prior_credit": "Archer, Borsh, Bridges, Graves, and Jeske posed the conjecture in 2024. The TrureTuring project proved the full enumeration in D5.S3.Combinatorics.ArcherCyclicTetranacci.result at commit 837f9c718ae0607cf45876459311ba4677717d22, with the Tetranacci sequence indexed as in OEIS A000078.",
+        "revision": "01481ad85fe2502b7ae652c5d211279db9bb333f",
+        "sha256": "7b6f2aaed7305e8874cfd9b0dc5a875b0d70a64c25672a567f78336ecb3f4485"
+      },
+      "state": "preparing",
+      "target_digest": "6d7a797e6dbe352089568b3b19521c37133c4414b6cc1cda12393379b5f4eb64"
+    }
+  }
 }
